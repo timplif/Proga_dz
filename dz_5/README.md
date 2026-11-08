@@ -16,12 +16,17 @@
 
 ## Установка и запуск
 
+Нужен Python 3.11–3.12 (для `pygame==2.5.2` из requirements.txt).
+
 ```bash
-python -m venv venv
-venv\Scripts\activate        # Windows: venv\Scripts\activate
+python3 -m venv venv        # Windows: python -m venv venv
+source venv/bin/activate    # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python the_snake.py
 ```
+
+Игра кроссплатформенная: одинаково работает на Windows, macOS
+и Linux — в коде нет ничего специфичного для конкретной ОС.
 
 ## Управление
 
