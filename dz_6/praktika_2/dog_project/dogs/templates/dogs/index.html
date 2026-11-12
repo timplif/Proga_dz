@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Dog API</title>
+</head>
+<body>
+    <h1>Dog API — породы собак</h1>
+
+    <form method="get">
+        <label for="breeds">Введите породы через запятую:</label><br>
+        <input type="text" id="breeds" name="breeds"
+               value="{{ breeds_input }}"
+               placeholder="african, chow, dingo" size="50">
+        <button type="submit">Показать фото</button>
+    </form>
+
+    {% if images %}
+        <h2>Фотографии</h2>
+        {% for dog in images %}
+            <p><strong>{{ dog.breed }}</strong></p>
+            <img src="{{ dog.url }}" alt="{{ dog.breed }}" width="400"><br>
+        {% endfor %}
+    {% endif %}
+
+    {% if not_found %}
+        <h2>Не найдены</h2>
+        <ul>
+            {% for breed in not_found %}
+                <li>{{ breed }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <h2>Список всех пород</h2>
+    <ol>
+        {% for breed in breeds %}
+            <li>{{ breed }}</li>
+        {% endfor %}
+    </ol>
+</body>
+</html>

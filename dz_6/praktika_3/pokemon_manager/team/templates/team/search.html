@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Поиск покемона</title>
+</head>
+<body>
+    <h1>Результаты поиска</h1>
+
+    {% if pokemon %}
+        <h2>{{ pokemon.name }}</h2>
+        <img src="{{ pokemon.sprite }}" alt="{{ pokemon.name }}">
+        <p><strong>Тип:</strong> {{ pokemon.types|join:', ' }}</p>
+        <p><strong>Вес:</strong> {{ pokemon.weight }}</p>
+        <p><strong>Рост:</strong> {{ pokemon.height }}</p>
+        <p><strong>Способности:</strong> {{ pokemon.abilities|join:', ' }}</p>
+        <p><strong>Характеристики:</strong></p>
+        <ul>
+            {% for stat_name, value in pokemon.stats.items %}
+                <li>{{ stat_name }}: {{ value }}</li>
+            {% endfor %}
+        </ul>
+        <p><strong>Сумма характеристик:</strong> {{ pokemon.total_stats }}</p>
+    {% endif %}
+
+    {% if not_found %}
+        <p>Покемон с именем "{{ name }}" не найден.</p>
+    {% endif %}
+
+    <a href="{% url 'index' %}">Назад к команде</a>
+</body>
+</html>

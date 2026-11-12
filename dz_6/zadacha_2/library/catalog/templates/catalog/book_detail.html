@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ book.title }}</title>
+</head>
+<body>
+    {% if book %}
+        <h1>{{ book.title }}</h1>
+        <p><strong>Автор:</strong> {{ book.author }}</p>
+        <p><strong>Год издания:</strong> {{ book.year }}</p>
+        <p><strong>Жанр:</strong> {{ book.genre }}</p>
+        <p><strong>Описание:</strong> {{ book.description }}</p>
+        <p><strong>Статус:</strong>
+            {% if book.available %}
+                Доступна для чтения
+            {% else %}
+                Выдана читателю
+            {% endif %}
+        </p>
+        <a href="{% url 'book_list' %}">Назад к каталогу</a>
+    {% else %}
+        <h1>Книга не найдена</h1>
+        <p>Книга с таким номером отсутствует в каталоге.</p>
+        <a href="{% url 'book_list' %}">Назад к каталогу</a>
+    {% endif %}
+</body>
+</html>

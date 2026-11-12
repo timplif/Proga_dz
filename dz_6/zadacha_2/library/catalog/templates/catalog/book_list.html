@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог книг</title>
+</head>
+<body>
+    <h1>Каталог книг библиотеки</h1>
+    <ul>
+        {% for book in books %}
+            <li>
+                <a href="{% url 'book_detail' book.id %}">{{ book.title }}</a>
+                — {{ book.author }}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

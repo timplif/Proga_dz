@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тренировочный бой</title>
+    <style>
+        img { max-width: 120px; }
+        table { border-collapse: collapse; }
+        td, th { border: 1px solid #333; padding: 4px 10px; }
+    </style>
+</head>
+<body>
+    <h1>Тренировочный бой</h1>
+
+    {% if first and second %}
+        <table>
+            <tr>
+                <th></th>
+                <th>{{ first.name }}</th>
+                <th>{{ second.name }}</th>
+            </tr>
+            <tr>
+                <td>Спрайт</td>
+                <td><img src="{{ first.sprite }}" alt="{{ first.name }}"></td>
+                <td><img src="{{ second.sprite }}" alt="{{ second.name }}"></td>
+            </tr>
+            {% for row in stat_rows %}
+                <tr>
+                    <td>{{ row.name }}</td>
+                    <td>{{ row.first }}</td>
+                    <td>{{ row.second }}</td>
+                </tr>
+            {% endfor %}
+            <tr>
+                <td><strong>Итого</strong></td>
+                <td><strong>{{ first.total_stats }}</strong></td>
+                <td><strong>{{ second.total_stats }}</strong></td>
+            </tr>
+        </table>
+
+        <h2>
+            {% if winner == 'Ничья' %}
+                Ничья!
+            {% else %}
+                Победитель: {{ winner }}!
+            {% endif %}
+        </h2>
+    {% endif %}
+
+    {% if first_name and not first %}
+        <p>Покемон "{{ first_name }}" не найден.</p>
+    {% endif %}
+    {% if second_name and not second %}
+        <p>Покемон "{{ second_name }}" не найден.</p>
+    {% endif %}
+
+    <a href="{% url 'index' %}">Назад к команде</a>
+</body>
+</html>

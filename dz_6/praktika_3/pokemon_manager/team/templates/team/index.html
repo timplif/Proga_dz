@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Менеджер команды Pokémon</title>
+    <style>
+        table { border-collapse: collapse; }
+        td, th { border: 1px solid #333; padding: 6px 12px; }
+        img { max-width: 120px; }
+    </style>
+</head>
+<body>
+    <h1>Менеджер команды Pokémon</h1>
+
+    {% if message %}
+        <p><strong>{{ message }}</strong></p>
+    {% endif %}
+
+    <h2>Добавить покемона в команду</h2>
+    <form method="post" action="{% url 'add_pokemon' %}">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Имя покемона" required>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <h2>Найти покемона по имени</h2>
+    <form method="get" action="{% url 'search_pokemon' %}">
+        <input type="text" name="name" placeholder="Имя покемона" required>
+        <button type="submit">Найти</button>
+    </form>
+
+    <h2>Тренировочный бой</h2>
+    <form method="get" action="{% url 'battle' %}">
+        <input type="text" name="first" placeholder="Первый покемон" required>
+        против
+        <input type="text" name="second" placeholder="Второй покемон" required>
+        <button type="submit">Бой!</button>
+    </form>
+
+    <h2>Моя команда ({{ team|length }})</h2>
+    {% if team %}
+        <table>
+            <tr>
+                <th>Спрайт</th>
+                <th>Имя</th>
+                <th>Тип</th>
+                <th>Вес</th>
+                <th>Рост</th>
+                <th>Способности</th>
+                <th>Сумма характеристик</th>
+                <th></th>
+            </tr>
+            {% for pokemon in team %}
+                <tr>
+                    <td><img src="{{ pokemon.sprite }}" alt="{{ pokemon.name }}"></td>
+                    <td>{{ pokemon.name }}</td>
+                    <td>{{ pokemon.types|join:', ' }}</td>
+                    <td>{{ pokemon.weight }}</td>
+                    <td>{{ pokemon.height }}</td>
+                    <td>{{ pokemon.abilities|join:', ' }}</td>
+                    <td>{{ pokemon.total_stats }}</td>
+                    <td><a href="{% url 'remove_pokemon' pokemon.name %}">Удалить</a></td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Команда пуста. Добавьте первого покемона!</p>
+    {% endif %}
+</body>
+</html>
