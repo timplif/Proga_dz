@@ -1,0 +1,22 @@
+1. Фильтрация: книги Толстого (ID и названия)
+SELECT id, title
+FROM library.books
+WHERE author = 'Толстой';
+
+2. Сортировка: пять книг от А до Я (при равном названии по ID)
+SELECT id, title
+FROM library.books
+ORDER BY title ASC, id ASC
+LIMIT 5;
+
+3. Связь таблиц: поэмы с количеством доступных экземпляров, включая ноль
+SELECT b.id, b.title, c.available_copies
+FROM library.books b
+JOIN library.copies c ON c.book_id = b.id
+WHERE b.genre = 'поэма';
+
+4. Подсчёт: книги в наличии (считаем книги, а не экземпляры)
+SELECT COUNT(*)
+FROM library.books b
+JOIN library.copies c ON c.book_id = b.id
+WHERE c.available_copies > 0;
