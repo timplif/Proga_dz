@@ -11,4 +11,3 @@
   задачи #2, #3 в `zadacha_2/library`, практики #1–#3 (PokéAPI, Dog API, менеджер команды покемонов)
 - `praktika_5_osnovy_veb_razrabotki/` — Практика 5 «Основы веб-разработки» — проект «Блогикум, часть 1»: Django-проект `blogicum/` (маршруты, шаблоны, статика) + тесты Практикума
 - `praktika_6_bd_i_django_orm/` — Практика 6 «База данных и Django ORM» — проект «Блогикум, часть 2. Публикации»: модели Post/Category/Location, ORM-запросы, локализация, миграции, фикстуры `db.json` + тесты (`blogicum/`)
-  - `bd_praktika/` — сданная практика по базам данных (Neon, логин `student_18`, код `23433`): ORM-запросы в `tasks.py`, SQL в `queries.txt`, подборка в `task5.txt`, результаты в `results.sqlite3`
