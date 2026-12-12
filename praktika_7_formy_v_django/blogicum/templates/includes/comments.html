@@ -1,0 +1,27 @@
+<h4>Комментарии</h4>
+{% for comment in comments %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <p class="card-text">{{ comment.text }}</p>
+      <small class="text-muted">@{{ comment.author.username }} | {{ comment.created_at|date:"d E Y H:i" }}</small>
+      {% if comment.author == user %}
+        <div>
+          <a class="btn btn-sm text-muted" href="{% url 'blog:edit_comment' comment.post.id comment.id %}">Редактировать</a>
+          <a class="btn btn-sm text-muted" href="{% url 'blog:delete_comment' post.id comment.id %}">Удалить</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% empty %}
+  <p>Комментариев пока нет.</p>
+{% endfor %}
+{% if user.is_authenticated %}
+  <h4 class="mt-4">Оставить комментарий</h4>
+  <form method="post" action="{% url 'blog:add_comment' post.id %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Отправить</button>
+  </form>
+{% else %}
+  <p><a href="{% url 'login' %}">Войдите</a>, чтобы оставить комментарий.</p>
+{% endif %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Ошибка 403{% endblock %}
+{% block content %}
+  <h1>Ошибка 403. CSRF</h1>
+  <p>Доступ запрещён. Отсутствует или неверный CSRF-токен.</p>
+  <p><a href="{% url 'blog:index' %}">Вернуться на главную</a></p>
+{% endblock %}
