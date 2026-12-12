@@ -1,15 +1,9 @@
-# Практика по базам данных
+# Блогикум. Часть 2. Публикации
 
-Открой папку проекта в VS Code. Скопируй `.env.example` в `.env` и впиши выданные логин и пароль.
+В `blogicum/` находится готовая первая часть Блогикума: приложения `blog` и `pages`, маршруты, шаблоны, статика и список публикаций. Она проверена автотестами первой части на Python 3.12.
 
-В терминале Windows:
+Предыдущий модуль проходить и переносить свой проект не требуется. В этой части предстоит добавить модели, миграции, админ-зону и ORM-запросы. Новые шаблоны находятся в `templates/`, фикстуры — в `db.json`.
 
-```text
-py -m venv .venv
-./.venv/Scripts/python.exe -m pip install -r requirements.txt
-./.venv/Scripts/python.exe tasks.py
-```
+Используйте Python 3.12 и зависимости из `requirements.txt` (Django 5.1.1). Создайте окружение: `python3.12 -m venv venv` на macOS/Linux или `py -3.12 -m venv venv` на Windows. После активации проверьте `python --version` и выполните `python -m pip install -r requirements.txt`.
 
-Если напечаталось «Книг в общем каталоге: 30», подключение работает.
-
-Для сдачи: `tasks.py`, `task5.txt`, `queries.txt`, `results.sqlite3`.
+Запуск проекта: `python blogicum/manage.py runserver`. Команда `python -m pytest` запускает тесты второй части; они должны пройти после выполнения текущего задания.
